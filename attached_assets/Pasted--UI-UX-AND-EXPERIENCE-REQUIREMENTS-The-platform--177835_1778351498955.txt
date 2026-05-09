@@ -1,0 +1,155 @@
+━━━━━━━━━━━━━━━━━━━━
+
+# UI/UX AND EXPERIENCE REQUIREMENTS
+
+━━━━━━━━━━━━━━━━━━━━
+
+The platform UI must be EXTREMELY MODERN, ANIMATED, INTUITIVE and PREMIUM.
+
+The application should feel like a REAL enterprise AI cybersecurity SaaS product.
+
+Use:
+
+* Smooth animations
+* Modern transitions
+* Interactive cards
+* Animated gradients
+* Glow effects
+* Framer Motion animations
+* Dynamic hover effects
+* Loading skeletons
+* Modern charts
+* Cybersecurity futuristic style
+* Professional dark mode
+* Responsive mobile-first design
+
+The user experience must be:
+
+* Very intuitive
+* Easy to navigate
+* Visually impressive
+* Fast and fluid
+* Modern and clean
+
+━━━━━━━━━━━━━━━━━━━━
+
+# USER PROFILE FEATURES
+
+━━━━━━━━━━━━━━━━━━━━
+
+Create complete user profile management.
+
+Allow users to:
+
+* Change profile picture
+* Upload avatar image
+* Edit personal information
+* Change password
+* Configure account settings
+
+Display:
+
+* User avatar
+* User statistics
+* Analysis history
+* Security score
+* Account activity
+
+━━━━━━━━━━━━━━━━━━━━
+
+# ANALYSIS RESULT EXPERIENCE
+
+━━━━━━━━━━━━━━━━━━━━
+
+The analysis pages must be VERY DETAILED and VISUAL.
+
+When analyzing suspicious messages, links, images or deepfakes, display:
+
+* Risk score
+* Threat level
+* AI explanation
+* Threat indicators
+* Security recommendations
+* Risk factors
+* Analysis confidence
+* Domain information
+* Website reputation
+* SSL information
+* Whois information
+* URL redirects
+* Malicious indicators
+* Deepfake probability
+* Authenticity score
+
+Create visual sections like:
+
+* Threat overview
+* AI explanation
+* Technical details
+* Security recommendations
+* Risk factors
+* Detailed forensic analysis
+
+Use:
+
+* Progress bars
+* Animated charts
+* Threat radar
+* Heatmaps
+* Risk badges
+* Interactive cards
+* Visual indicators
+
+━━━━━━━━━━━━━━━━━━━━
+
+# LANGUAGE REQUIREMENTS
+
+━━━━━━━━━━━━━━━━━━━━
+
+IMPORTANT:
+The ENTIRE website must be written in BRAZILIAN PORTUGUESE.
+
+Requirements:
+
+* No English text in the interface
+* No spelling mistakes
+* Professional Portuguese language
+* Correct grammar
+* Modern and understandable terminology
+* User-friendly texts
+
+All:
+
+* Buttons
+* Menus
+* Pages
+* Notifications
+* Error messages
+* Dashboard texts
+* Analysis explanations
+* Admin panel
+* Reports
+* Recommendations
+
+must be completely translated to Brazilian Portuguese.
+
+━━━━━━━━━━━━━━━━━━━━
+
+# PREMIUM EXPERIENCE
+
+━━━━━━━━━━━━━━━━━━━━
+
+The final platform must feel like:
+
+* A real startup product
+* Enterprise SaaS
+* Professional cybersecurity platform
+* Premium AI system
+
+The UI should impress users immediately with:
+
+* Fluid animations
+* Beautiful dashboards
+* Modern visual effects
+* Advanced AI experience
+* Futuristic cybersecurity aesthetic

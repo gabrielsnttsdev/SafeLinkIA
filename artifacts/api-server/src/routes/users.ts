@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { db, usersTable, analysesTable } from "@workspace/db";
-import { eq, desc, count, avg, sql } from "drizzle-orm";
-import { UpdateUserProfileBody } from "@workspace/api-zod";
+import { eq, desc, count, avg } from "drizzle-orm";
+import { UpdateUserProfileBody, UpdateAvatarBody } from "@workspace/api-zod";
 import { requireAuth } from "../lib/auth";
 import type { Request } from "express";
 import type { User } from "@workspace/db";
@@ -16,6 +16,7 @@ function serializeUser(u: User) {
     email: u.email,
     role: u.role,
     isActive: u.isActive,
+    avatarBase64: u.avatarBase64 ?? null,
     createdAt: u.createdAt.toISOString(),
     updatedAt: u.updatedAt?.toISOString() ?? null,
   };
@@ -93,6 +94,22 @@ router.patch("/users/profile", requireAuth, async (req, res): Promise<void> => {
   res.json(serializeUser(updated));
 });
 
+router.patch("/users/avatar", requireAuth, async (req, res): Promise<void> => {
+  const user = (req as AuthRequest).user;
+  const parsed = UpdateAvatarBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+
+  const [updated] = await db.update(usersTable)
+    .set({ avatarBase64: parsed.data.avatarBase64 })
+    .where(eq(usersTable.id, user.id))
+    .returning();
+
+  res.json(serializeUser(updated));
+});
+
 router.get("/users/security-score", requireAuth, async (req, res): Promise<void> => {
   const user = (req as AuthRequest).user;
 
@@ -124,16 +141,16 @@ router.get("/users/security-score", requireAuth, async (req, res): Promise<void>
 
   const insights: string[] = [];
   if (totalAnalyses === 0) {
-    insights.push("Start scanning messages and links to build your security profile.");
+    insights.push("Inicie escaneando mensagens e links para construir seu perfil de segurança.");
   } else if (avgRisk > 60) {
-    insights.push("High average risk detected — review your recent analyses.");
-    insights.push("Consider being more cautious with unsolicited messages.");
+    insights.push("Alto risco médio detectado — revise suas análises recentes.");
+    insights.push("Considere ser mais cauteloso com mensagens não solicitadas.");
   } else if (avgRisk > 30) {
-    insights.push("Moderate threats detected in your history.");
-    insights.push("Keep using SafeLink IA to stay protected.");
+    insights.push("Ameaças moderadas detectadas no seu histórico.");
+    insights.push("Continue usando o SafeLink IA para se manter protegido.");
   } else {
-    insights.push("Excellent security posture — low average risk detected.");
-    insights.push("Continue scanning suspicious content regularly.");
+    insights.push("Excelente postura de segurança — baixo risco médio detectado.");
+    insights.push("Continue escaneando conteúdos suspeitos regularmente.");
   }
 
   res.json({

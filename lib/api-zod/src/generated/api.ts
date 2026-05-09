@@ -43,6 +43,7 @@ export const LoginResponse = zod.object({
     email: zod.string(),
     role: zod.enum(["admin", "user"]),
     isActive: zod.boolean(),
+    avatarBase64: zod.string().nullish(),
     createdAt: zod.coerce.date(),
     updatedAt: zod.coerce.date().nullish(),
   }),
@@ -64,6 +65,7 @@ export const GetMeResponse = zod.object({
   email: zod.string(),
   role: zod.enum(["admin", "user"]),
   isActive: zod.boolean(),
+  avatarBase64: zod.string().nullish(),
   createdAt: zod.coerce.date(),
   updatedAt: zod.coerce.date().nullish(),
 });
@@ -310,6 +312,7 @@ export const GetUserProfileResponse = zod.object({
   email: zod.string(),
   role: zod.enum(["admin", "user"]),
   isActive: zod.boolean(),
+  avatarBase64: zod.string().nullish(),
   createdAt: zod.coerce.date(),
   updatedAt: zod.coerce.date().nullish(),
 });
@@ -328,8 +331,41 @@ export const UpdateUserProfileResponse = zod.object({
   email: zod.string(),
   role: zod.enum(["admin", "user"]),
   isActive: zod.boolean(),
+  avatarBase64: zod.string().nullish(),
   createdAt: zod.coerce.date(),
   updatedAt: zod.coerce.date().nullish(),
+});
+
+/**
+ * @summary Update user avatar
+ */
+export const UpdateAvatarBody = zod.object({
+  avatarBase64: zod.string(),
+});
+
+export const UpdateAvatarResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.enum(["admin", "user"]),
+  isActive: zod.boolean(),
+  avatarBase64: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date().nullish(),
+});
+
+/**
+ * @summary Change user password
+ */
+export const changePasswordBodyNewPasswordMin = 8;
+
+export const ChangePasswordBody = zod.object({
+  currentPassword: zod.string(),
+  newPassword: zod.string().min(changePasswordBodyNewPasswordMin),
+});
+
+export const ChangePasswordResponse = zod.object({
+  message: zod.string(),
 });
 
 /**
@@ -384,6 +420,7 @@ export const ListAdminUsersResponse = zod.object({
       email: zod.string(),
       role: zod.enum(["admin", "user"]),
       isActive: zod.boolean(),
+      avatarBase64: zod.string().nullish(),
       createdAt: zod.coerce.date(),
       updatedAt: zod.coerce.date().nullish(),
     }),
@@ -410,6 +447,7 @@ export const BlockUserResponse = zod.object({
   email: zod.string(),
   role: zod.enum(["admin", "user"]),
   isActive: zod.boolean(),
+  avatarBase64: zod.string().nullish(),
   createdAt: zod.coerce.date(),
   updatedAt: zod.coerce.date().nullish(),
 });

@@ -13,6 +13,8 @@ export interface User {
   email: string;
   role: UserRole;
   isActive: boolean;
+  /** @nullable */
+  avatarBase64?: string | null;
   createdAt: Date;
   /** @nullable */
   updatedAt?: Date | null;

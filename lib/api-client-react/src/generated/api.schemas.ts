@@ -43,6 +43,8 @@ export interface User {
   email: string;
   role: UserRole;
   isActive: boolean;
+  /** @nullable */
+  avatarBase64?: string | null;
   createdAt: string;
   /** @nullable */
   updatedAt?: string | null;
@@ -56,6 +58,16 @@ export interface AuthResponse {
 export interface UserProfileUpdate {
   /** @minLength 1 */
   name?: string;
+}
+
+export interface AvatarUpdate {
+  avatarBase64: string;
+}
+
+export interface ChangePasswordInput {
+  currentPassword: string;
+  /** @minLength 8 */
+  newPassword: string;
 }
 
 /**
