@@ -1,0 +1,560 @@
+# SAFELINK IA — MASTER PROMPT FOR REPLIT
+
+Build a COMPLETE FULL STACK production-ready AI cybersecurity platform called “SafeLink IA”.
+
+The project must be REAL, FUNCTIONAL, MODERN, SCALABLE and ENTERPRISE-GRADE.
+
+DO NOT generate mock data.
+DO NOT generate fake APIs.
+DO NOT use placeholders.
+DO NOT skip implementations.
+Generate REAL working integrations and COMPLETE project files.
+
+━━━━━━━━━━━━━━━━━━━━
+
+# MAIN OBJECTIVE
+
+━━━━━━━━━━━━━━━━━━━━
+
+SafeLink IA is an AI-powered cybersecurity and fraud detection platform capable of:
+
+* Scam detection
+* Phishing detection
+* Malicious link analysis
+* Deepfake detection
+* AI-generated image detection
+* Social engineering detection
+* Fraud risk scoring
+* Threat intelligence
+* Admin monitoring
+* User management
+* Analytics dashboard
+* Real-time analysis
+
+━━━━━━━━━━━━━━━━━━━━
+
+# REQUIRED STACK
+
+━━━━━━━━━━━━━━━━━━━━
+
+Frontend:
+
+* Next.js 15
+* React
+* TypeScript
+* TailwindCSS
+* ShadCN UI
+* Framer Motion
+* Axios
+* React Query
+* Zustand
+
+Backend:
+
+* Python
+* FastAPI
+* SQLAlchemy
+* Alembic
+* Pydantic
+* JWT Authentication
+* Passlib
+* Uvicorn
+* Async support
+
+Database:
+
+* PostgreSQL
+
+AI / ML:
+
+* OpenAI API
+* HuggingFace Transformers
+* DeepFace
+* OpenCV
+* TensorFlow or PyTorch
+
+Infrastructure:
+
+* Docker
+* Docker Compose
+* Environment variables
+* Production-ready architecture
+
+━━━━━━━━━━━━━━━━━━━━
+
+# PROJECT STRUCTURE
+
+━━━━━━━━━━━━━━━━━━━━
+
+Generate ALL files and folders completely.
+
+Create this architecture:
+
+/frontend
+/backend
+/backend/app
+/backend/app/api
+/backend/app/models
+/backend/app/schemas
+/backend/app/services
+/backend/app/core
+/backend/app/auth
+/backend/app/database
+/backend/app/middleware
+/backend/app/utils
+/backend/app/admin
+/backend/uploads
+/backend/tests
+/docker
+/docs
+
+━━━━━━━━━━━━━━━━━━━━
+
+# CRITICAL REQUIREMENTS
+
+━━━━━━━━━━━━━━━━━━━━
+
+* Generate COMPLETE code
+* Generate ALL files
+* Generate REAL implementations
+* Generate WORKING backend/frontend integration
+* Generate REAL database persistence
+* Generate COMPLETE APIs
+* Generate WORKING authentication
+* Generate RESPONSIVE UI
+* Generate FULLY FUNCTIONAL system
+* Generate production-ready architecture
+* Separate frontend and backend correctly
+* Use clean architecture principles
+* Use async endpoints where necessary
+
+━━━━━━━━━━━━━━━━━━━━
+
+# AUTHENTICATION SYSTEM
+
+━━━━━━━━━━━━━━━━━━━━
+
+Implement complete JWT authentication system:
+
+Features:
+
+* User registration
+* Login
+* Logout
+* Refresh token
+* Password hashing with bcrypt
+* Protected routes
+* Role-based permissions
+* Session validation
+* Email verification structure
+* Password reset structure
+
+Roles:
+
+* admin
+* user
+
+Create middleware for:
+
+* JWT validation
+* Admin authorization
+* Rate limiting
+
+━━━━━━━━━━━━━━━━━━━━
+
+# DATABASE MODELS
+
+━━━━━━━━━━━━━━━━━━━━
+
+Create complete SQLAlchemy models.
+
+Users:
+
+* id
+* name
+* email
+* password_hash
+* role
+* is_active
+* created_at
+* updated_at
+
+Analyses:
+
+* id
+* user_id
+* type
+* content
+* result
+* risk_score
+* ai_explanation
+* created_at
+
+Uploads:
+
+* id
+* filename
+* filepath
+* analysis_id
+* created_at
+
+Logs:
+
+* id
+* action
+* user_id
+* metadata
+* created_at
+
+ThreatReports:
+
+* id
+* title
+* description
+* severity
+* created_at
+
+━━━━━━━━━━━━━━━━━━━━
+
+# MAIN FEATURES
+
+━━━━━━━━━━━━━━━━━━━━
+
+━━━━━━━━
+
+1. AI TEXT ANALYSIS
+   ━━━━━━━━
+
+Create AI system capable of analyzing:
+
+* SMS
+* Emails
+* WhatsApp messages
+* Telegram messages
+* Social media messages
+
+Detect:
+
+* Phishing
+* Social engineering
+* Emotional manipulation
+* Fake urgency
+* Scam patterns
+* Fake PIX scams
+* Fake banking messages
+* Credential theft attempts
+* Malicious intent
+
+Use:
+
+* OpenAI API
+* HuggingFace models
+
+Return:
+
+* Risk score (0-100)
+* Threat level
+* AI explanation
+* Security recommendations
+* Detected indicators
+
+━━━━━━━━
+2. LINK ANALYZER
+━━━━━━━━
+
+Create malicious URL analysis system.
+
+Integrate:
+
+* VirusTotal API
+* Google Safe Browsing
+* PhishTank
+
+Analyze:
+
+* Suspicious domains
+* Typosquatting
+* SSL certificate
+* Redirects
+* Whois information
+* Blacklists
+* URL shortening services
+
+Return:
+
+* Risk score
+* Threat classification
+* Detailed explanation
+
+━━━━━━━━
+3. DEEPFAKE DETECTION SYSTEM
+━━━━━━━━
+
+VERY IMPORTANT FEATURE.
+
+Create complete deepfake analysis module.
+
+Support:
+
+* Image upload
+* Video upload
+* Audio upload
+
+Use:
+
+* DeepFace
+* OpenCV
+* HuggingFace
+* TensorFlow or PyTorch
+
+Detect:
+
+* Face swap
+* Synthetic AI faces
+* Facial inconsistencies
+* Skin artifacts
+* Eye blinking anomalies
+* Voice manipulation
+* AI-generated media
+
+Generate:
+
+* Authenticity score
+* Deepfake probability
+* Confidence level
+* Heatmap visualization
+* Detailed forensic analysis
+
+Create optimized implementation suitable for cloud environments.
+
+━━━━━━━━
+4. IMAGE FORENSICS
+━━━━━━━━
+
+Analyze uploaded images for:
+
+* Manipulation
+* OCR text extraction
+* Fake documents
+* Suspicious edits
+* Metadata inconsistencies
+* Logo fraud
+* Screenshot scams
+
+━━━━━━━━
+5. ADMIN PANEL
+━━━━━━━━
+
+Create COMPLETE enterprise-grade admin dashboard.
+
+Features:
+
+* User management
+* System analytics
+* Threat monitoring
+* Real-time logs
+* API monitoring
+* Analysis statistics
+* Platform metrics
+* Upload management
+* User blocking
+* Threat history
+* AI usage statistics
+
+UI requirements:
+
+* Modern sidebar
+* Responsive tables
+* Animated charts
+* Cybersecurity design
+* Real-time counters
+
+━━━━━━━━
+6. USER DASHBOARD
+━━━━━━━━
+
+Create modern dashboard with:
+
+* Threat statistics
+* Analysis history
+* Security score
+* Recent analyses
+* Risk charts
+* Threat radar
+* AI insights
+
+━━━━━━━━
+7. ANALYSIS HISTORY
+━━━━━━━━
+
+Store all analyses in PostgreSQL.
+
+Features:
+
+* Search
+* Filtering
+* Pagination
+* Export PDF
+* Export CSV
+
+━━━━━━━━━━━━━━━━━━━━
+
+# API ENDPOINTS
+
+━━━━━━━━━━━━━━━━━━━━
+
+Generate COMPLETE REST API.
+
+Auth:
+
+* POST /auth/register
+* POST /auth/login
+* POST /auth/refresh
+* GET /auth/me
+
+Analysis:
+
+* POST /analysis/text
+* POST /analysis/link
+* POST /analysis/image
+* POST /analysis/deepfake
+
+Admin:
+
+* GET /admin/users
+* GET /admin/stats
+* GET /admin/logs
+
+Users:
+
+* GET /users/history
+* GET /users/profile
+
+━━━━━━━━━━━━━━━━━━━━
+
+# FRONTEND REQUIREMENTS
+
+━━━━━━━━━━━━━━━━━━━━
+
+Create MODERN futuristic cybersecurity UI.
+
+Pages:
+
+* Landing page
+* Login
+* Register
+* Dashboard
+* Deepfake detector
+* Link analyzer
+* Message analyzer
+* Admin panel
+* User settings
+* Analysis history
+
+Requirements:
+
+* Dark mode
+* Fully responsive
+* Animated UI
+* Framer Motion transitions
+* Drag and drop uploads
+* Toast notifications
+* Real-time loading states
+* Beautiful charts
+* Modern cards
+* Professional SaaS design
+
+━━━━━━━━━━━━━━━━━━━━
+
+# SECURITY
+
+━━━━━━━━━━━━━━━━━━━━
+
+Implement:
+
+* JWT
+* bcrypt hashing
+* CORS
+* Input sanitization
+* SQL injection protection
+* XSS protection
+* Secure uploads
+* File validation
+* Rate limiting
+
+━━━━━━━━━━━━━━━━━━━━
+
+# DEVOPS
+
+━━━━━━━━━━━━━━━━━━━━
+
+Generate:
+
+* Dockerfile
+* docker-compose.yml
+* requirements.txt
+* package.json
+* .env.example
+* README.md
+* Alembic migrations
+
+━━━━━━━━━━━━━━━━━━━━
+
+# ADMIN DEFAULT USER
+
+━━━━━━━━━━━━━━━━━━━━
+
+Create automatic admin seed:
+
+email: [admin@safelink.ai](mailto:admin@safelink.ai)
+password: Admin@123
+
+━━━━━━━━━━━━━━━━━━━━
+
+# DEPLOYMENT
+
+━━━━━━━━━━━━━━━━━━━━
+
+Prepare project for:
+
+* Replit
+* Vercel
+* Railway
+* Render
+
+━━━━━━━━━━━━━━━━━━━━
+
+# FINAL REQUIREMENTS
+
+━━━━━━━━━━━━━━━━━━━━
+
+Generate:
+
+* COMPLETE runnable code
+* ALL source files
+* FULL backend
+* FULL frontend
+* COMPLETE database integration
+* REAL API integrations
+* REAL authentication
+* REAL persistence
+* REAL deepfake analysis structure
+
+The application must look like a REAL AI CYBERSECURITY STARTUP product.
+
+After generating the project:
+
+1. Explain how to run backend
+2. Explain how to run frontend
+3. Explain environment variables
+4. Explain database setup
+5. Explain deployment steps
+6. Explain API configuration
+
+IMPORTANT:
+
+* Continue generating until ALL files are complete.
+* Never stop with placeholders.
+* Never use mocked data.
+* Never leave TODO comments instead of implementation.
+* Generate production-quality code only.

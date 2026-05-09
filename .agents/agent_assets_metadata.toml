@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "pdk7s6yhglS5UB6GnW2wu"
+uri = "file://artifacts/safelink/src/assets/hero-cyber.png"
+type = "image"
+title = "Cybersecurity AI network visualization"
