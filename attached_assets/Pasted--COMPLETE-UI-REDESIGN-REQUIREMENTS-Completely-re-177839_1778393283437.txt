@@ -1,0 +1,186 @@
+━━━━━━━━━━━━━━━━━━━━
+
+# COMPLETE UI REDESIGN REQUIREMENTS
+
+━━━━━━━━━━━━━━━━━━━━
+
+Completely redesign the entire frontend visual interface.
+
+The current UI is too simple and generic.
+
+Create a MUCH MORE MODERN dashboard inspired by premium cybersecurity SaaS platforms similar to the reference image.
+
+The new interface must include:
+
+* Modern dark theme
+* Futuristic cybersecurity aesthetic
+* Blue neon/glow effects
+* Glassmorphism elements
+* Modern sidebar navigation
+* Professional dashboard layout
+* Large animated cards
+* Smooth hover animations
+* Premium typography
+* Better spacing and hierarchy
+* More immersive experience
+* Modern SaaS appearance
+* Interactive visual components
+* Elegant shadows and borders
+* Animated statistics cards
+* Better responsive layout
+
+━━━━━━━━━━━━━━━━━━━━
+
+# DASHBOARD STYLE REQUIREMENTS
+
+━━━━━━━━━━━━━━━━━━━━
+
+The dashboard should visually resemble:
+
+* Modern AI SaaS platforms
+* Cybersecurity enterprise systems
+* Professional threat monitoring dashboards
+* Premium admin panels
+
+Use:
+
+* Rounded cards
+* Animated hover effects
+* Neon blue highlights
+* Smooth transitions
+* Interactive sidebar
+* Visual indicators
+* Status badges
+* Professional icons
+* Gradient effects
+* Animated counters
+* Live activity sections
+
+The sidebar must:
+
+* Be collapsible
+* Have animated active states
+* Include icons
+* Show user profile at the bottom
+* Have modern navigation interactions
+
+━━━━━━━━━━━━━━━━━━━━
+
+# ANALYSIS RESULT DESIGN
+
+━━━━━━━━━━━━━━━━━━━━
+
+The analysis result pages MUST become much more advanced and professional.
+
+When a user analyzes a:
+
+* link
+* message
+* image
+* video
+* deepfake
+
+Display COMPLETE DETAILED RESULTS in Portuguese.
+
+The result page must show:
+
+* Nome do domínio
+* URL analisada
+* Score de risco
+* Classificação da ameaça
+* Explicação detalhada da IA
+* Motivos da classificação
+* Fatores de risco encontrados
+* Recomendações de segurança
+* Indicadores maliciosos
+* Informações SSL
+* Whois do domínio
+* País do servidor
+* Reputação do site
+* Redirecionamentos suspeitos
+* Probabilidade de phishing
+* Probabilidade de golpe
+* Nível de confiança da IA
+* Explicação técnica
+* Histórico do domínio
+* Status de segurança
+
+━━━━━━━━━━━━━━━━━━━━
+
+# ACCURATE AI ANALYSIS
+
+━━━━━━━━━━━━━━━━━━━━
+
+IMPORTANT:
+The analysis results must be ACCURATE and REALISTIC.
+
+DO NOT generate random fake analysis.
+
+Use real APIs and real logic to improve accuracy.
+
+The system must:
+
+* Generate coherent analysis
+* Explain why the content is dangerous
+* Detect realistic phishing patterns
+* Detect suspicious domains
+* Identify social engineering techniques
+* Provide trustworthy AI explanations
+* Return professional cybersecurity analysis
+
+All analysis explanations MUST be written in PROFESSIONAL BRAZILIAN PORTUGUESE.
+
+━━━━━━━━━━━━━━━━━━━━
+
+# VISUAL ANALYSIS EXPERIENCE
+
+━━━━━━━━━━━━━━━━━━━━
+
+Create modern visual result sections with:
+
+* Animated risk meter
+* Threat radar
+* Risk progress bars
+* Interactive cards
+* Threat timeline
+* AI explanation panel
+* Technical analysis panel
+* Recommendations section
+* Security indicators
+* Animated charts
+* Deepfake confidence bars
+* Heatmaps for manipulated areas
+
+━━━━━━━━━━━━━━━━━━━━
+
+# PORTUGUESE LANGUAGE QUALITY
+
+━━━━━━━━━━━━━━━━━━━━
+
+The ENTIRE platform must be in high-quality Brazilian Portuguese.
+
+Requirements:
+
+* No English interface text
+* No spelling mistakes
+* No broken translations
+* No mixed language
+* Professional terminology
+* Natural and intuitive wording
+
+The platform must feel like it was originally built in Portuguese.
+
+━━━━━━━━━━━━━━━━━━━━
+
+# FINAL EXPERIENCE
+
+━━━━━━━━━━━━━━━━━━━━
+
+The final system must look like:
+
+* A real AI cybersecurity startup
+* A premium enterprise platform
+* A futuristic anti-fraud SaaS
+* A professional threat intelligence dashboard
+
+The visual experience must impress immediately and feel much more premium than the current design.

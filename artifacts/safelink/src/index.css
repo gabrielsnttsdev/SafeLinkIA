@@ -112,6 +112,51 @@
   --sidebar-ring: 180 100% 40%;
 
   --radius: 0.25rem;
+
+  --glow-primary: 180 100% 40%;
+  --glow-destructive: 0 84% 60%;
+  --glow-success: 142 70% 45%;
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  }
+  
+  .glow-border {
+    box-shadow: 0 0 0 1px rgba(0, 204, 204, 0.2), 0 0 30px rgba(0, 204, 204, 0.05);
+  }
+
+  .neon-text {
+    @apply text-primary;
+    text-shadow: 0 0 10px rgba(0, 204, 204, 0.5);
+  }
+
+  .grid-pattern {
+    background-image: radial-gradient(circle at 2px 2px, rgba(0, 204, 204, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 204, 204, 0.02) 50%,
+    transparent 100%
+  );
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
 }
 
 .dark {

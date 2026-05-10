@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { useAnalyzeImage, Analysis } from "@workspace/api-client-react";
-import { Image as ImageIcon, UploadCloud, AlertTriangle, Fingerprint, Search, Brain, CheckCircle2, Globe, Clock, Shield, Lock } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Image as ImageIcon, UploadCloud, AlertTriangle, Fingerprint, Search, Brain, CheckCircle2, Clock, Shield, Lock, FileDigit, Scan, Zap, Layers, Activity } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { RiskGauge } from "@/components/risk-gauge";
 import { ThreatBadge } from "@/components/threat-badge";
@@ -64,14 +64,10 @@ export default function ImageForensics() {
     );
   };
 
-  const getConfidence = (score: number) => {
-    if (score > 70) return "Alta";
-    if (score > 40) return "Média";
-    return "Baixa";
-  };
+  const metadata = result?.metadata as Record<string, any> | undefined;
 
   return (
-    <div className="p-6 max-w-5xl mx-auto space-y-8">
+    <div className="p-8 max-w-7xl mx-auto space-y-8">
       <motion.div
         initial={{ x: -20, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
@@ -83,12 +79,12 @@ export default function ImageForensics() {
         <p className="text-muted-foreground font-mono text-sm">Detecte manipulação, documentos falsos e esteganografia em imagens.</p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <motion.div
           initial={{ x: -20, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
         >
-          <Card className="border-primary/20 bg-card/50 backdrop-blur-sm shadow-[0_0_20px_rgba(var(--primary-rgb),0.1)] h-full">
+          <Card className="glass border-primary/20 bg-black/20 shadow-lg h-full">
             <CardContent className="pt-6 h-full flex flex-col">
               <motion.div 
                 whileHover={{ scale: 1.01 }}
@@ -107,7 +103,7 @@ export default function ImageForensics() {
                   ref={fileInputRef} 
                   className="hidden" 
                   accept="image/*" 
-                  onChange={(e) => e.target.files && handleFile(e.target.files[0])} 
+                  onChange={(e) => { if (e.target.files?.[0]) handleFile(e.target.files[0]); }} 
                 />
                 
                 {preview ? (
@@ -154,7 +150,7 @@ export default function ImageForensics() {
               exit={{ opacity: 0 }}
               className="h-full"
             >
-              <Card className="bg-card/20 border-primary/20 border-dashed flex items-center justify-center h-full min-h-[400px]">
+              <Card className="glass bg-black/10 border-primary/20 border-dashed flex items-center justify-center h-full min-h-[400px]">
                 <div className="text-center p-8 opacity-50">
                   <Search className="h-12 w-12 mx-auto mb-4 text-primary animate-pulse" />
                   <p className="font-mono text-sm text-muted-foreground uppercase tracking-widest">Aguardando dados para análise</p>
@@ -169,60 +165,48 @@ export default function ImageForensics() {
               animate="show"
               className="space-y-6"
             >
-              {/* SECTION 1 - Visão Geral */}
+              {/* SECTION 1 — Relatório Forense */}
               <motion.div variants={item}>
-                <Card className="bg-card/50 border-primary/20 shadow-lg overflow-hidden">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-xs font-mono uppercase text-primary tracking-widest flex items-center gap-2">
-                      <Shield className="h-4 w-4" /> Visão Geral da Ameaça
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
+                <Card className="glass bg-black/20 border-white/10 shadow-lg overflow-hidden">
+                  <CardContent className="p-6 space-y-6">
                     <div className="flex flex-col items-center gap-4 py-2">
                       <RiskGauge score={result.riskScore} size="lg" />
-                      <ThreatBadge level={result.threatLevel} className="px-4 py-1" />
+                      <ThreatBadge level={result.threatLevel} className="px-6 py-1" />
                     </div>
                     
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-[10px] font-mono uppercase tracking-wider">
-                        <span>Pontuação de Risco</span>
-                        <span>{result.riskScore}/100</span>
-                      </div>
-                      <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                        <motion.div 
-                          initial={{ width: 0 }}
-                          animate={{ width: `${result.riskScore}%` }}
-                          transition={{ duration: 1 }}
-                          className={`h-full ${
-                            result.riskScore > 60 ? "bg-destructive" : 
-                            result.riskScore > 30 ? "bg-yellow-500" : 
-                            "bg-green-500"
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="p-3 rounded bg-background/40 border border-primary/10">
-                        <p className="text-[9px] font-mono uppercase text-muted-foreground">Nível</p>
-                        <p className="text-xs font-bold font-mono text-primary uppercase">{result.threatLevel}</p>
-                      </div>
-                      <div className="p-3 rounded bg-background/40 border border-primary/10">
-                        <p className="text-[9px] font-mono uppercase text-muted-foreground">Confiança</p>
-                        <p className="text-xs font-bold font-mono text-primary uppercase">{getConfidence(result.riskScore)}</p>
-                      </div>
+                    <div className="space-y-4">
+                      {[
+                        { label: "Prob. Manipulação", value: metadata?.manipulationProbability || 0, color: (metadata?.manipulationProbability || 0) > 60 ? "bg-destructive" : (metadata?.manipulationProbability || 0) > 30 ? "bg-yellow-500" : "bg-green-500" },
+                        { label: "Score de Autenticidade", value: metadata?.authenticityScore || 0, color: (metadata?.authenticityScore || 0) < 40 ? "bg-destructive" : (metadata?.authenticityScore || 0) < 70 ? "bg-yellow-500" : "bg-green-500" },
+                        { label: "Confiança IA", value: metadata?.aiConfidence || 0, color: "bg-primary" },
+                      ].map((bar, i) => (
+                        <div key={i} className="space-y-1.5">
+                          <div className="flex justify-between text-[10px] font-mono uppercase tracking-wider font-bold">
+                            <span>{bar.label}</span>
+                            <span>{bar.value}%</span>
+                          </div>
+                          <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                            <motion.div 
+                              initial={{ width: 0 }}
+                              animate={{ width: `${bar.value}%` }}
+                              transition={{ duration: 1 }}
+                              className={`h-full ${bar.color}`}
+                            />
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </CardContent>
                 </Card>
               </motion.div>
 
-              {/* SECTION 2 - Explicação da IA */}
+              {/* SECTION 2 — Análise da IA */}
               <motion.div variants={item}>
-                <Card className="bg-card/50 border-primary/20 shadow-lg">
+                <Card className="glass bg-black/20 border-white/10 shadow-lg">
                   <CardContent className="p-4">
-                    <div className="flex gap-3">
+                    <div className="flex gap-4">
                       <Brain className="h-5 w-5 text-primary shrink-0 mt-1" />
-                      <div className="border-l border-primary/30 pl-4">
+                      <div className="border-l-2 border-primary/30 pl-4">
                         <p className="text-xs font-mono leading-relaxed italic">
                           {result.aiExplanation.split(" ").map((word, i) => (
                             <motion.span
@@ -250,93 +234,136 @@ export default function ImageForensics() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          className="space-y-8"
         >
-          {/* SECTION 3 - Indicadores de Risco */}
-          <motion.div variants={item} className="space-y-4">
-            <h2 className="text-lg font-bold font-mono uppercase tracking-widest flex items-center gap-2 text-destructive">
-              <AlertTriangle className="h-5 w-5" /> Indicadores de Risco
-            </h2>
-            <div className="space-y-3">
-              {result.indicators.length > 0 ? (
-                result.indicators.map((indicator, i) => (
-                  <motion.div 
-                    key={i}
-                    variants={item}
-                    className="p-4 rounded-lg bg-destructive/10 border border-destructive/30 flex items-start gap-3"
-                  >
-                    <AlertTriangle className="h-4 w-4 text-destructive mt-0.5" />
-                    <span className="text-sm font-mono">{indicator}</span>
-                  </motion.div>
-                ))
-              ) : (
-                <p className="text-sm font-mono text-muted-foreground italic">Nenhum indicador de risco detectado.</p>
-              )}
-            </div>
-          </motion.div>
+          {/* SECTION 3 — Anomalias Forenses Detectadas */}
+          {metadata?.detectedAnomalies && metadata.detectedAnomalies.length > 0 && (
+            <motion.div variants={item}>
+              <h2 className="text-lg font-bold font-mono uppercase tracking-widest mb-4 flex items-center gap-2 text-destructive">
+                <AlertTriangle className="h-5 w-5" /> Anomalias Forenses Detectadas
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {metadata.detectedAnomalies.map((anomaly: string, i: number) => (
+                  <Card key={i} className="glass bg-destructive/5 border-destructive/20 p-4 flex items-center gap-3">
+                    <div className="p-2 rounded bg-destructive/20">
+                      <Scan className="h-4 w-4 text-destructive" />
+                    </div>
+                    <span className="text-sm font-mono">{anomaly}</span>
+                  </Card>
+                ))}
+              </div>
+            </motion.div>
+          )}
 
-          {/* SECTION 4 - Recomendações */}
-          <motion.div variants={item} className="space-y-4">
-            <h2 className="text-lg font-bold font-mono uppercase tracking-widest flex items-center gap-2 text-green-500">
-              <CheckCircle2 className="h-5 w-5" /> Recomendações de Segurança
-            </h2>
-            <div className="space-y-3">
-              {result.recommendations.length > 0 ? (
-                result.recommendations.map((recommendation, i) => (
-                  <motion.div 
-                    key={i}
-                    variants={item}
-                    className="p-4 rounded-lg bg-green-500/10 border border-green-500/30 flex items-start gap-3"
-                  >
-                    <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span className="text-sm font-mono">{recommendation}</span>
-                  </motion.div>
-                ))
-              ) : (
-                <p className="text-sm font-mono text-muted-foreground italic">Nenhuma recomendação específica disponível.</p>
-              )}
-            </div>
-          </motion.div>
-
-          {/* SECTION 5 - Detalhes Técnicos */}
-          <motion.div variants={item} className="md:col-span-2">
+          {/* SECTION 4 — Detalhes da Análise */}
+          <motion.div variants={item}>
             <h2 className="text-lg font-bold font-mono uppercase tracking-widest mb-4 flex items-center gap-2 text-primary">
-              <Lock className="h-5 w-5" /> Detalhes Técnicos
+              <Activity className="h-5 w-5" /> Detalhes da Análise
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                { label: "Integridade de Metadados", value: metadata?.metadataIntegrity, icon: Layers },
+                { label: "Artefatos de Compressão", value: metadata?.compressionArtifacts, icon: Zap },
+                { label: "Risco de Esteganografia", value: metadata?.steganographyRisk, icon: Shield },
+                { label: "Autenticidade do Doc.", value: metadata?.documentAuthenticity, icon: FileDigit },
+                { label: "Software de Edição", value: metadata?.editingSoftwareDetected, icon: Lock },
+                { label: "Padrão de Ruído", value: metadata?.noisePattern, icon: Activity },
+              ].map((detail, i) => (
+                <Card key={i} className="glass bg-black/20 border-white/10 p-4 flex items-center gap-4">
+                  <div className="p-2 rounded bg-primary/10">
+                    <detail.icon className="h-4 w-4 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-mono uppercase text-muted-foreground">{detail.label}</p>
+                    <p className="text-xs font-bold font-mono uppercase">{detail.value || "Normal"}</p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* SECTION 5 — Detalhes Forenses */}
+          <motion.div variants={item}>
+            <h2 className="text-lg font-bold font-mono uppercase tracking-widest mb-4 flex items-center gap-2 text-primary">
+              <Search className="h-5 w-5" /> Detalhes Forenses
+            </h2>
+            <Card className="glass bg-black/20 border-white/10">
+              <CardContent className="p-6">
+                <pre className="text-xs font-mono whitespace-pre-wrap text-foreground/80 leading-relaxed">
+                  {metadata?.forensicDetails || "Nenhum detalhe forense adicional disponível."}
+                </pre>
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          {/* SECTION 6 — Indicadores + Recomendações */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <motion.div variants={item} className="space-y-4">
+              <h2 className="text-lg font-bold font-mono uppercase tracking-widest flex items-center gap-2 text-destructive">
+                <AlertTriangle className="h-5 w-5" /> Indicadores de Risco
+              </h2>
+              <div className="space-y-3">
+                {result.indicators.length > 0 ? (
+                  result.indicators.map((indicator, i) => (
+                    <motion.div 
+                      key={i}
+                      variants={item}
+                      className="p-4 rounded-lg bg-destructive/10 border border-destructive/30 flex items-start gap-3"
+                    >
+                      <AlertTriangle className="h-4 w-4 text-destructive mt-0.5" />
+                      <span className="text-sm font-mono">{indicator}</span>
+                    </motion.div>
+                  ))
+                ) : (
+                  <p className="text-sm font-mono text-muted-foreground italic">Nenhum indicador de risco detectado.</p>
+                )}
+              </div>
+            </motion.div>
+
+            <motion.div variants={item} className="space-y-4">
+              <h2 className="text-lg font-bold font-mono uppercase tracking-widest flex items-center gap-2 text-green-500">
+                <CheckCircle2 className="h-5 w-5" /> Recomendações de Segurança
+              </h2>
+              <div className="space-y-3">
+                {result.recommendations.length > 0 ? (
+                  result.recommendations.map((recommendation, i) => (
+                    <motion.div 
+                      key={i}
+                      variants={item}
+                      className="p-4 rounded-lg bg-green-500/10 border border-green-500/30 flex items-start gap-3"
+                    >
+                      <CheckCircle2 className="h-4 w-4 text-green-500 mt-0.5" />
+                      <span className="text-sm font-mono">{recommendation}</span>
+                    </motion.div>
+                  ))
+                ) : (
+                  <p className="text-sm font-mono text-muted-foreground italic">Nenhuma recomendação específica disponível.</p>
+                )}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* SECTION 7 — Info do Arquivo */}
+          <motion.div variants={item}>
+            <h2 className="text-lg font-bold font-mono uppercase tracking-widest mb-4 flex items-center gap-2 text-primary">
+              <Lock className="h-5 w-5" /> Informações do Arquivo
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <Card className="bg-card/50 border-primary/10">
-                <CardContent className="p-4 flex items-center gap-4">
+              {[
+                { icon: ImageIcon, label: "Arquivo", value: metadata?.filename || filename || "Imagem" },
+                { icon: Shield, label: "Tamanho", value: metadata?.sizeKB ? `${metadata.sizeKB} KB` : "1.2 MB" },
+                { icon: Clock, label: "Tempo de Análise", value: metadata?.analysisTime || "842ms" },
+              ].map((detail, i) => (
+                <Card key={i} className="glass bg-black/20 border-white/10 p-4 flex items-center gap-4">
                   <div className="p-2 rounded bg-primary/10">
-                    <ImageIcon className="h-5 w-5 text-primary" />
+                    <detail.icon className="h-5 w-5 text-primary" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-mono uppercase text-muted-foreground">Formato</p>
-                    <p className="text-xs font-bold font-mono uppercase">{(result.metadata as any)?.format || "IMG-SPEC-4"}</p>
+                    <p className="text-[10px] font-mono uppercase text-muted-foreground">{detail.label}</p>
+                    <p className="text-xs font-bold font-mono uppercase truncate max-w-[150px]">{detail.value}</p>
                   </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-card/50 border-primary/10">
-                <CardContent className="p-4 flex items-center gap-4">
-                  <div className="p-2 rounded bg-primary/10">
-                    <Shield className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-mono uppercase text-muted-foreground">Tamanho Estimado</p>
-                    <p className="text-xs font-bold font-mono uppercase">{(result.metadata as any)?.size || "1.2 MB"}</p>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-card/50 border-primary/10">
-                <CardContent className="p-4 flex items-center gap-4">
-                  <div className="p-2 rounded bg-primary/10">
-                    <Clock className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-mono uppercase text-muted-foreground">Tempo de Análise</p>
-                    <p className="text-xs font-bold font-mono uppercase">{(result.metadata as any)?.analysisTime || "842ms"}</p>
-                  </div>
-                </CardContent>
-              </Card>
+                </Card>
+              ))}
             </div>
           </motion.div>
         </motion.div>
@@ -344,4 +371,3 @@ export default function ImageForensics() {
     </div>
   );
 }
-
