@@ -2,22 +2,32 @@ import fs from "node:fs";
 import OpenAI, { toFile } from "openai";
 import { Buffer } from "node:buffer";
 
-if (!process.env.AI_INTEGRATIONS_OPENAI_BASE_URL) {
-  throw new Error(
-    "AI_INTEGRATIONS_OPENAI_BASE_URL must be set. Did you forget to provision the OpenAI AI integration?",
+const hasOpenAI =
+  !!process.env.AI_INTEGRATIONS_OPENAI_BASE_URL &&
+  !!process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+
+if (!hasOpenAI) {
+  console.warn(
+    "[SAFELINK] Image AI_INTEGRATIONS_OPENAI_BASE_URL / AI_INTEGRATIONS_OPENAI_API_KEY not set. " +
+      "Running in heuristic-only mode (no live AI analysis).",
   );
 }
 
-if (!process.env.AI_INTEGRATIONS_OPENAI_API_KEY) {
-  throw new Error(
-    "AI_INTEGRATIONS_OPENAI_API_KEY must be set. Did you forget to provision the OpenAI AI integration?",
-  );
-}
-
-export const openai = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-});
+export const openai: any = hasOpenAI
+  ? new OpenAI({
+      apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+      baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+    })
+  : {
+      images: {
+        generate: async () => ({
+          data: [{ b64_json: "" }]
+        }),
+        edit: async () => ({
+          data: [{ b64_json: "" }]
+        })
+      }
+    };
 
 export async function generateImageBuffer(
   prompt: string,

@@ -77,9 +77,9 @@ export default function Register() {
             </motion.div>
           </Link>
           <h1 className="text-3xl font-bold font-mono tracking-tighter uppercase bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
-            Novo Operador
+            Criar sua conta
           </h1>
-          <p className="text-muted-foreground text-sm mt-2 font-mono tracking-widest uppercase opacity-60">Estabeleça suas credenciais</p>
+          <p className="text-muted-foreground text-sm mt-2 font-mono tracking-widest uppercase opacity-60">Preencha os dados abaixo para se cadastrar</p>
         </div>
 
         <div className="bg-card/50 border border-primary/20 p-8 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative group">
@@ -95,12 +95,12 @@ export default function Register() {
                   render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center justify-between">
-                        <Label className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold">Designação (Nome)</Label>
+                        <Label className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold">Nome Completo</Label>
                         <User className="h-3 w-3 text-primary/40" />
                       </div>
                       <FormControl>
                         <Input 
-                          placeholder="Nome Completo" 
+                          placeholder="Seu nome completo" 
                           className="font-mono bg-background/50 border-primary/10 focus-visible:ring-primary/30 h-11 transition-all hover:border-primary/30" 
                           {...field} 
                         />
@@ -116,12 +116,12 @@ export default function Register() {
                   render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center justify-between">
-                        <Label className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold">Link de Comms (E-mail)</Label>
+                        <Label className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold">E-mail</Label>
                         <Mail className="h-3 w-3 text-primary/40" />
                       </div>
                       <FormControl>
                         <Input 
-                          placeholder="operador@safelink.ia" 
+                          placeholder="seu@email.com" 
                           className="font-mono bg-background/50 border-primary/10 focus-visible:ring-primary/30 h-11 transition-all hover:border-primary/30" 
                           {...field} 
                         />
@@ -137,13 +137,13 @@ export default function Register() {
                   render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center justify-between">
-                        <Label className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold">Código de Acesso</Label>
+                        <Label className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-bold">Senha</Label>
                         <Lock className="h-3 w-3 text-primary/40" />
                       </div>
                       <FormControl>
                         <Input 
                           type="password" 
-                          placeholder="••••••••" 
+                          placeholder="Mínimo 8 caracteres" 
                           className="font-mono bg-background/50 border-primary/10 focus-visible:ring-primary/30 h-11 transition-all hover:border-primary/30" 
                           {...field} 
                         />
@@ -169,7 +169,7 @@ export default function Register() {
                     </span>
                   ) : (
                     <span className="flex items-center gap-2">
-                      CRIAR CONTA <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      CADASTRAR <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   )}
                 </Button>
@@ -180,11 +180,11 @@ export default function Register() {
 
         <div className="mt-8 flex flex-col items-center gap-4">
           <p className="text-center text-[10px] text-muted-foreground font-mono tracking-widest uppercase opacity-40">
-            REGISTRO DE NOVO OPERADOR SUJEITO A PROTOCOLO.
+            Já possui uma conta?
           </p>
           <Link href="/login">
             <Button variant="link" className="text-xs font-mono tracking-widest text-primary hover:text-primary/80 uppercase group">
-              JÁ POSSUI CREDENCIAIS? ENTRAR
+              Entrar na minha conta
               <ShieldPlus className="h-4 w-4 ml-2 opacity-0 group-hover:opacity-100 transition-opacity" />
             </Button>
           </Link>

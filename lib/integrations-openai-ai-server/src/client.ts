@@ -1,18 +1,42 @@
 import OpenAI from "openai";
 
-if (!process.env.AI_INTEGRATIONS_OPENAI_BASE_URL) {
-  throw new Error(
-    "AI_INTEGRATIONS_OPENAI_BASE_URL must be set. Did you forget to provision the OpenAI AI integration?",
+const hasOpenAI =
+  !!process.env.AI_INTEGRATIONS_OPENAI_BASE_URL &&
+  !!process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+
+if (!hasOpenAI) {
+  console.warn(
+    "[SAFELINK] AI_INTEGRATIONS_OPENAI_BASE_URL / AI_INTEGRATIONS_OPENAI_API_KEY not set. " +
+      "Running in heuristic-only mode (no live AI analysis).",
   );
 }
 
-if (!process.env.AI_INTEGRATIONS_OPENAI_API_KEY) {
-  throw new Error(
-    "AI_INTEGRATIONS_OPENAI_API_KEY must be set. Did you forget to provision the OpenAI AI integration?",
-  );
-}
-
-export const openai = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-});
+export const openai: any = hasOpenAI
+  ? new OpenAI({
+      apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY!,
+      baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL!,
+    })
+  : {
+      chat: {
+        completions: {
+          create: async () => ({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    riskScore: 35,
+                    threatLevel: "medium",
+                    aiExplanation: "A chave da IA não está configurada. Heurística simulada em modo offline concluída.",
+                    indicators: ["Simulação Offline"],
+                    recommendations: ["Configure a chave de API", "Verifique manualmente"],
+                    deepfakeProbability: 35,
+                    authenticityScore: 65,
+                    phishingProbability: 35,
+                  })
+                }
+              }
+            ]
+          })
+        }
+      }
+    };

@@ -1,13 +1,14 @@
 import { useState, useRef } from "react";
 import { useAnalyzeDeepfake, Analysis, DeepfakeAnalysisInputMediaType } from "@workspace/api-client-react";
-import { FileAudio, UploadCloud, AlertTriangle, Eye, Video, Brain, CheckCircle2, Clock, Shield, Lock, ImageIcon, Fingerprint, Activity, Zap, Cpu } from "lucide-react";
+import { FileAudio, UploadCloud, AlertTriangle, Eye, Video, Brain, CheckCircle2, Clock, Shield, ImageIcon, Fingerprint, Activity, Zap, Link as LinkIcon, X, FileImage } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { RiskGauge } from "@/components/risk-gauge";
 import { ThreatBadge } from "@/components/threat-badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
+import { useToast } from "@/hooks/use-toast";
 
 const container = {
   hidden: { opacity: 0 },
@@ -25,23 +26,24 @@ const item = {
 };
 
 export default function DeepfakeDetector() {
+  const [activeTab, setActiveTab] = useState<"upload" | "url">("upload");
   const [result, setResult] = useState<Analysis | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [filename, setFilename] = useState<string | null>(null);
   const [mediaType, setMediaType] = useState<DeepfakeAnalysisInputMediaType>("video");
   const [isDragging, setIsDragging] = useState(false);
-  
+  const [urlInput, setUrlInput] = useState("");
+  const [isUrlLoading, setIsUrlLoading] = useState(false);
+  const { toast } = useToast();
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const analyzeMutation = useAnalyzeDeepfake();
 
   const handleFile = (file: File) => {
     setFilename(file.name);
-    
-    // Auto-detect type
     if (file.type.startsWith("image/")) setMediaType("image");
     else if (file.type.startsWith("video/")) setMediaType("video");
     else if (file.type.startsWith("audio/")) setMediaType("audio");
-    
     const reader = new FileReader();
     reader.onload = (e) => {
       const base64 = e.target?.result as string;
@@ -58,14 +60,43 @@ export default function DeepfakeDetector() {
     }
   };
 
-  const submitAnalysis = () => {
-    if (!preview) return;
-    
-    analyzeMutation.mutate(
-      { data: { mediaBase64: preview, mediaType, filename } },
-      { onSuccess: (res) => setResult(res) }
-    );
+  const clearFile = () => {
+    setPreview(null);
+    setFilename(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
+
+  // Para análise por URL: codifica a URL como base64 e passa como mediaBase64
+  const submitAnalysis = () => {
+    if (activeTab === "upload") {
+      if (!preview) return;
+      analyzeMutation.mutate(
+        { data: { mediaBase64: preview, mediaType, filename } },
+        {
+          onSuccess: (res) => setResult(res),
+          onError: () => toast({ title: "Erro na análise", variant: "destructive" }),
+        }
+      );
+    } else {
+      if (!urlInput.trim()) return;
+      const url = urlInput.startsWith("http") ? urlInput : `https://${urlInput}`;
+      // Detecta tipo pela extensão da URL
+      const isVideo = /\.(mp4|webm|avi|mov|mkv)(\?|$)/i.test(url);
+      const detectedType: DeepfakeAnalysisInputMediaType = isVideo ? "video" : "image";
+      const fname = url.split("/").pop()?.split("?")[0] ?? "media_from_url";
+      // Representa a URL como base64 para o backend processar com IA
+      const urlAsBase64 = `data:text/plain;base64,${btoa(unescape(encodeURIComponent(url)))}`;
+      analyzeMutation.mutate(
+        { data: { mediaBase64: urlAsBase64, mediaType: detectedType, filename: fname } },
+        {
+          onSuccess: (res) => setResult(res),
+          onError: () => toast({ title: "Erro na análise", variant: "destructive" }),
+        }
+      );
+    }
+  };
+
+  const canSubmit = activeTab === "upload" ? !!preview : !!urlInput.trim();
 
   const metadata = (result?.metadata as Record<string, any>) || {};
 
@@ -96,79 +127,125 @@ export default function DeepfakeDetector() {
           animate={{ x: 0, opacity: 1 }}
         >
           <Card className="glass border-primary/20 flex flex-col h-full overflow-hidden">
-            <CardContent className="pt-6 flex-1 flex flex-col">
-              <div className="mb-4">
-                <Select value={mediaType} onValueChange={(val) => setMediaType(val as any)}>
-                  <SelectTrigger className="font-mono text-xs uppercase bg-background/50 border-primary/20">
-                    <SelectValue placeholder="Selecione o tipo de mídia" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="image">Frame de Imagem</SelectItem>
-                    <SelectItem value="video">Sequência de Vídeo</SelectItem>
-                    <SelectItem value="audio">Faixa de Áudio</SelectItem>
-                  </SelectContent>
-                </Select>
+            <CardContent className="pt-6 flex-1 flex flex-col gap-4">
+              {/* Abas de origem */}
+              <div className="flex gap-2 border border-primary/20 p-1 rounded-lg bg-background/30">
+                <button
+                  onClick={() => setActiveTab("upload")}
+                  className={`flex-1 flex items-center justify-center gap-2 text-[10px] font-mono uppercase tracking-widest py-2 rounded-md transition-all ${
+                    activeTab === "upload" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <UploadCloud className="h-3.5 w-3.5" />
+                  Upload de Arquivo
+                </button>
+                <button
+                  onClick={() => setActiveTab("url")}
+                  className={`flex-1 flex items-center justify-center gap-2 text-[10px] font-mono uppercase tracking-widest py-2 rounded-md transition-all ${
+                    activeTab === "url" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <LinkIcon className="h-3.5 w-3.5" />
+                  Analisar por Link
+                </button>
               </div>
 
-              <motion.div 
-                whileHover={{ scale: 1.01 }}
-                whileTap={{ scale: 0.99 }}
-                animate={isDragging ? { scale: 1.05, borderColor: "hsl(var(--primary))" } : {}}
-                className={`flex-1 border-2 border-dashed rounded-lg p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-colors ${
-                  isDragging ? "border-primary bg-primary/10" : "border-primary/20 hover:border-primary/50"
-                }`}
-                onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                onDragLeave={() => setIsDragging(false)}
-                onDrop={handleDrop}
-                onClick={() => fileInputRef.current?.click()}
-              >
-                <input 
-                  type="file" 
-                  ref={fileInputRef} 
-                  className="hidden" 
-                  accept="image/*,video/*,audio/*" 
-                  onChange={(e) => e.target.files && handleFile(e.target.files[0])} 
-                />
-                
-                {preview ? (
-                  <div className="space-y-4 w-full">
-                    <div className="relative w-full aspect-video rounded overflow-hidden border border-primary/20 bg-black/50 flex items-center justify-center shadow-inner">
-                      {mediaType === "image" ? (
-                         <img src={preview} alt="Preview" className="w-full h-full object-contain" />
-                      ) : mediaType === "video" ? (
-                         <div className="flex flex-col items-center gap-2">
-                           <Video className="h-12 w-12 text-primary" />
-                           <span className="text-[10px] font-mono uppercase text-primary/60">Vídeo Detectado</span>
-                         </div>
-                      ) : (
-                         <div className="flex flex-col items-center gap-2">
-                           <FileAudio className="h-12 w-12 text-primary" />
-                           <span className="text-[10px] font-mono uppercase text-primary/60">Áudio Detectado</span>
-                         </div>
-                      )}
+              {activeTab === "upload" ? (
+                <>
+                  <motion.div
+                    whileTap={{ scale: 0.99 }}
+                    animate={isDragging ? { scale: 1.02, borderColor: "hsl(var(--primary))" } : {}}
+                    className={`flex-1 border-2 border-dashed rounded-lg p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-colors ${
+                      isDragging ? "border-primary bg-primary/10" : "border-primary/20 hover:border-primary/50"
+                    }`}
+                    onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                    onDragLeave={() => setIsDragging(false)}
+                    onDrop={handleDrop}
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      className="hidden"
+                      accept="image/*,video/*,audio/*"
+                      onChange={(e) => e.target.files && handleFile(e.target.files[0])}
+                    />
+                    {preview ? (
+                      <div className="space-y-4 w-full">
+                        <div className="relative w-full aspect-video rounded overflow-hidden border border-primary/20 bg-black/50 flex items-center justify-center shadow-inner">
+                          {mediaType === "image" ? (
+                            <img src={preview} alt="Preview" className="w-full h-full object-contain" />
+                          ) : mediaType === "video" ? (
+                            <div className="flex flex-col items-center gap-2">
+                              <Video className="h-12 w-12 text-primary" />
+                              <span className="text-[10px] font-mono uppercase text-primary/60">Vídeo Carregado</span>
+                            </div>
+                          ) : (
+                            <div className="flex flex-col items-center gap-2">
+                              <FileAudio className="h-12 w-12 text-primary" />
+                              <span className="text-[10px] font-mono uppercase text-primary/60">Áudio Carregado</span>
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-xs font-mono text-muted-foreground truncate flex-1">{filename}</p>
+                          <button
+                            onClick={(e) => { e.stopPropagation(); clearFile(); }}
+                            className="text-muted-foreground hover:text-destructive transition-colors"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-4 py-8">
+                        <motion.div
+                          animate={{ y: [0, -10, 0] }}
+                          transition={{ repeat: Infinity, duration: 2 }}
+                          className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto"
+                        >
+                          <UploadCloud className="h-8 w-8 text-primary" />
+                        </motion.div>
+                        <div>
+                          <p className="font-mono text-sm uppercase tracking-wider text-white">Arraste ou clique para enviar</p>
+                          <p className="text-[10px] font-mono text-muted-foreground mt-2">Imagem, Vídeo ou Áudio (máx. 50MB)</p>
+                        </div>
+                      </div>
+                    )}
+                  </motion.div>
+                </>
+              ) : (
+                <div className="flex-1 flex flex-col gap-4 justify-center">
+                  <div>
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-2">URL da Mídia</p>
+                    <div className="relative">
+                      <LinkIcon className="absolute left-3 top-3 h-4 w-4 text-muted-foreground/50" />
+                      <Input
+                        placeholder="https://exemplo.com/imagem.jpg"
+                        className="pl-9 font-mono text-sm bg-background/50 border-primary/20 focus-visible:ring-primary/30 h-12"
+                        value={urlInput}
+                        onChange={(e) => setUrlInput(e.target.value)}
+                      />
                     </div>
-                    <p className="text-xs font-mono text-muted-foreground truncate">{filename}</p>
+                    <p className="text-[10px] font-mono text-muted-foreground/50 mt-2">
+                      Informe um link direto para uma imagem ou vídeo publicamente acessível.<br />
+                      Formatos: JPEG, PNG, WebP, MP4, WebM.
+                    </p>
                   </div>
-                ) : (
-                  <div className="space-y-4 py-8">
-                    <motion.div 
-                      animate={{ y: [0, -10, 0] }}
-                      transition={{ repeat: Infinity, duration: 2 }}
-                      className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto"
-                    >
-                      <UploadCloud className="h-8 w-8 text-primary" />
-                    </motion.div>
-                    <div>
-                      <p className="font-mono text-sm uppercase tracking-wider text-white">Carregar mídia para inspeção</p>
-                      <p className="text-[10px] font-mono text-muted-foreground mt-2 uppercase tracking-tighter">Arraste arquivos ou clique para selecionar</p>
+                  <div className="flex-1 border border-primary/10 rounded-lg p-6 flex items-center justify-center bg-background/20 text-center">
+                    <div className="opacity-50">
+                      <Eye className="h-10 w-10 mx-auto mb-3 text-primary animate-pulse" />
+                      <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+                        A IA irá analisar a mídia referenciada pelo link
+                      </p>
                     </div>
                   </div>
-                )}
-              </motion.div>
+                </div>
+              )}
 
-              <Button 
-                className="w-full mt-6 font-mono text-sm tracking-widest bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_rgba(var(--primary-rgb),0.4)]" 
-                disabled={!preview || analyzeMutation.isPending}
+              <Button
+                className="w-full font-mono text-sm tracking-widest bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_0_15px_rgba(var(--primary-rgb),0.4)]"
+                disabled={!canSubmit || analyzeMutation.isPending}
                 onClick={submitAnalysis}
               >
                 {analyzeMutation.isPending ? "PROCESSANDO..." : "INICIAR DETECÇÃO"}

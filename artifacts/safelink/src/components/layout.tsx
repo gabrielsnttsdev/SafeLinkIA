@@ -20,9 +20,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { title: "Painel", url: "/dashboard", icon: LayoutDashboard },
     { title: "Análise de Texto", url: "/analyze/text", icon: FileText },
-    { title: "Scanner de Links", url: "/analyze/link", icon: LinkIcon },
-    { title: "Forense de Imagens", url: "/analyze/image", icon: ImageIcon },
-    { title: "Detector de Deepfake", url: "/analyze/deepfake", icon: FileAudio },
+    { title: "Análise de Links", url: "/analyze/link", icon: LinkIcon },
+    { title: "Análise de Deepfake", url: "/analyze/deepfake", icon: FileAudio },
     { title: "Histórico", url: "/history", icon: Activity },
     { title: "Pontuação de Segurança", url: "/security-score", icon: Shield },
     { title: "Configurações", url: "/settings", icon: Settings },
@@ -161,7 +160,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold font-mono truncate">{user.name}</span>
                       <Badge variant="outline" className={`text-[8px] uppercase tracking-tighter h-3.5 px-1 leading-none ${user.role === 'admin' ? 'border-destructive/50 text-destructive bg-destructive/5' : 'border-primary/50 text-primary bg-primary/5'}`}>
-                        {user.role === 'admin' ? 'ADMIN' : 'OP'}
+                        {user.role === 'admin' ? 'ADMIN' : 'USUÁRIO'}
                       </Badge>
                     </div>
                     <span className="text-[10px] text-muted-foreground truncate font-mono opacity-60">{user.email}</span>
