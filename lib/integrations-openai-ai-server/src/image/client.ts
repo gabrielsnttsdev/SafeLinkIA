@@ -6,12 +6,6 @@ const hasOpenAI =
   !!process.env.AI_INTEGRATIONS_OPENAI_BASE_URL &&
   !!process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
 
-if (!hasOpenAI) {
-  console.warn(
-    "[SAFELINK] Image AI_INTEGRATIONS_OPENAI_BASE_URL / AI_INTEGRATIONS_OPENAI_API_KEY not set. " +
-      "Running in heuristic-only mode (no live AI analysis).",
-  );
-}
 
 export const openai: any = hasOpenAI
   ? new OpenAI({

@@ -119,7 +119,7 @@ CRITÉRIOS DE ANÁLISE - avalie cada item:
 RESPOSTA OBRIGATÓRIA: JSON puro, sem markdown, sem explicações fora do JSON.
 Todos os campos de texto em português do Brasil profissional.`;
 
-  const model = genAI!.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI!.getGenerativeModel({ model: "gemini-2.5-flash" });
   const response = await model.generateContent({
     contents: [{ role: "user", parts: [{ text: `ANALISE ESTA URL:\n\n${url}\n\nDomínio detectado: ${domain}\nProtocolo: ${protocol}\nComprimento: ${url.length} caracteres` }] }],
     systemInstruction: systemPrompt,
@@ -230,7 +230,7 @@ CRITÉRIOS DE ANÁLISE:
 
 RESPOSTA: JSON puro. Todos os textos em português do Brasil profissional.`;
 
-  const model = genAI!.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI!.getGenerativeModel({ model: "gemini-2.5-flash" });
   const response = await model.generateContent({
     contents: [{ role: "user", parts: [{ text: `ANALISE ESTA MENSAGEM:\n\n${content}${source ? `\n\nFonte declarada pelo usuário: ${source}` : ""}` }] }],
     systemInstruction: systemPrompt,
@@ -336,7 +336,7 @@ CRITÉRIOS DE ANÁLISE FORENSE:
 
 RESPOSTA: JSON puro. Todos os textos em português do Brasil profissional.`;
 
-  const model = genAI!.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI!.getGenerativeModel({ model: "gemini-2.5-flash" });
   const response = await model.generateContent({
     contents: [{ role: "user", parts: [{ text: `ANALISE ESTA IMAGEM:\n\nNome do arquivo: ${filename || "imagem_sem_nome"}\nTamanho: ${sizeKB} KB\n\nAnalise o risco com base no nome do arquivo, tamanho e padrões conhecidos de imagens manipuladas ou documentos falsificados.` }] }],
     systemInstruction: systemPrompt,
@@ -445,7 +445,7 @@ CRITÉRIOS DE ANÁLISE DE DEEPFAKE:
 
 RESPOSTA: JSON puro. Todos os textos em português do Brasil profissional.`;
 
-  const model = genAI!.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI!.getGenerativeModel({ model: "gemini-2.5-flash" });
   const response = await model.generateContent({
     contents: [{ role: "user", parts: [{ text: `ANALISE ESTE ARQUIVO DE MÍDIA PARA DETECÇÃO DE DEEPFAKE:\n\nTipo: ${mediaType}\nNome: ${filename || "mídia_sem_nome"}\nTamanho: ${sizeKB} KB\n\nBaseie a análise no tipo de mídia, tamanho e padrões conhecidos de deepfakes.` }] }],
     systemInstruction: systemPrompt,
