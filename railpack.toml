@@ -1,0 +1,5 @@
+[build]
+# Use --no-frozen-lockfile to allow pnpm to update the lockfile
+# This is necessary because the pnpm-lock.yaml is out of sync with pnpm-workspace.yaml
+install = "pnpm install --no-frozen-lockfile --prefer-offline"
+
