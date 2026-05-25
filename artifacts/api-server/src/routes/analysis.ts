@@ -10,7 +10,7 @@ import {
   GetAnalysisParams,
 } from "@workspace/api-zod";
 import { requireAuth } from "../lib/auth";
-import { openai } from "@workspace/integrations-openai-ai-server";
+import { genAI } from "@workspace/integrations-openai-ai-server";
 import type { Request } from "express";
 import type { User } from "@workspace/db";
 
@@ -53,7 +53,7 @@ async function analyzeLinkWithAI(url: string): Promise<{ result: BaseResult; met
     protocol = parsed.protocol.replace(":", "");
   } catch {}
 
-  const hasAI = !!process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+  const hasAI = !!process.env.GEMINI_API_KEY;
   if (!hasAI) {
     const hResult = analyzeLinkSync(url);
     const elapsed = Date.now() - start;
@@ -119,17 +119,14 @@ CRITÉRIOS DE ANÁLISE - avalie cada item:
 RESPOSTA OBRIGATÓRIA: JSON puro, sem markdown, sem explicações fora do JSON.
 Todos os campos de texto em português do Brasil profissional.`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-5.4",
-    messages: [
-      { role: "system", content: systemPrompt },
-      { role: "user", content: `ANALISE ESTA URL:\n\n${url}\n\nDomínio detectado: ${domain}\nProtocolo: ${protocol}\nComprimento: ${url.length} caracteres` },
-    ],
-    response_format: { type: "json_object" },
-    max_completion_tokens: 2000,
+  const model = genAI!.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const response = await model.generateContent({
+    contents: [{ role: "user", parts: [{ text: `ANALISE ESTA URL:\n\n${url}\n\nDomínio detectado: ${domain}\nProtocolo: ${protocol}\nComprimento: ${url.length} caracteres` }] }],
+    systemInstruction: systemPrompt,
+    generationConfig: { responseMimeType: "application/json" }
   });
 
-  const raw = response.choices[0]?.message?.content ?? "{}";
+  const raw = response.response.text() ?? "{}";
   const p = JSON.parse(raw) as Record<string, unknown>;
   const elapsed = Date.now() - start;
 
@@ -170,7 +167,7 @@ Todos os campos de texto em português do Brasil profissional.`;
 async function analyzeTextWithAI(content: string, source?: string): Promise<{ result: BaseResult; metadata: Record<string, unknown> }> {
   const start = Date.now();
 
-  const hasAI = !!process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+  const hasAI = !!process.env.GEMINI_API_KEY;
   if (!hasAI) {
     const hResult = analyzeMessageSync(content);
     const elapsed = Date.now() - start;
@@ -233,17 +230,14 @@ CRITÉRIOS DE ANÁLISE:
 
 RESPOSTA: JSON puro. Todos os textos em português do Brasil profissional.`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-5.4",
-    messages: [
-      { role: "system", content: systemPrompt },
-      { role: "user", content: `ANALISE ESTA MENSAGEM:\n\n${content}${source ? `\n\nFonte declarada pelo usuário: ${source}` : ""}` },
-    ],
-    response_format: { type: "json_object" },
-    max_completion_tokens: 2000,
+  const model = genAI!.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const response = await model.generateContent({
+    contents: [{ role: "user", parts: [{ text: `ANALISE ESTA MENSAGEM:\n\n${content}${source ? `\n\nFonte declarada pelo usuário: ${source}` : ""}` }] }],
+    systemInstruction: systemPrompt,
+    generationConfig: { responseMimeType: "application/json" }
   });
 
-  const raw = response.choices[0]?.message?.content ?? "{}";
+  const raw = response.response.text() ?? "{}";
   const p = JSON.parse(raw) as Record<string, unknown>;
   const elapsed = Date.now() - start;
 
@@ -280,7 +274,7 @@ RESPOSTA: JSON puro. Todos os textos em português do Brasil profissional.`;
 async function analyzeImageWithAI(filename: string | null, sizeKB: number): Promise<{ result: BaseResult; metadata: Record<string, unknown> }> {
   const start = Date.now();
 
-  const hasAI = !!process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+  const hasAI = !!process.env.GEMINI_API_KEY;
   if (!hasAI) {
     const hResult = analyzeDeepfakeSync(filename || "image");
     const elapsed = Date.now() - start;
@@ -342,17 +336,14 @@ CRITÉRIOS DE ANÁLISE FORENSE:
 
 RESPOSTA: JSON puro. Todos os textos em português do Brasil profissional.`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-5.4",
-    messages: [
-      { role: "system", content: systemPrompt },
-      { role: "user", content: `ANALISE ESTA IMAGEM:\n\nNome do arquivo: ${filename || "imagem_sem_nome"}\nTamanho: ${sizeKB} KB\n\nAnalise o risco com base no nome do arquivo, tamanho e padrões conhecidos de imagens manipuladas ou documentos falsificados.` },
-    ],
-    response_format: { type: "json_object" },
-    max_completion_tokens: 1500,
+  const model = genAI!.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const response = await model.generateContent({
+    contents: [{ role: "user", parts: [{ text: `ANALISE ESTA IMAGEM:\n\nNome do arquivo: ${filename || "imagem_sem_nome"}\nTamanho: ${sizeKB} KB\n\nAnalise o risco com base no nome do arquivo, tamanho e padrões conhecidos de imagens manipuladas ou documentos falsificados.` }] }],
+    systemInstruction: systemPrompt,
+    generationConfig: { responseMimeType: "application/json" }
   });
 
-  const raw = response.choices[0]?.message?.content ?? "{}";
+  const raw = response.response.text() ?? "{}";
   const p = JSON.parse(raw) as Record<string, unknown>;
   const elapsed = Date.now() - start;
 
@@ -389,7 +380,7 @@ RESPOSTA: JSON puro. Todos os textos em português do Brasil profissional.`;
 async function analyzeDeepfakeWithAI(mediaType: string, filename: string | null, sizeKB: number): Promise<{ result: BaseResult; metadata: Record<string, unknown> }> {
   const start = Date.now();
 
-  const hasAI = !!process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+  const hasAI = !!process.env.GEMINI_API_KEY;
   if (!hasAI) {
     const hResult = analyzeDeepfakeSync(mediaType);
     const elapsed = Date.now() - start;
@@ -454,17 +445,14 @@ CRITÉRIOS DE ANÁLISE DE DEEPFAKE:
 
 RESPOSTA: JSON puro. Todos os textos em português do Brasil profissional.`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-5.4",
-    messages: [
-      { role: "system", content: systemPrompt },
-      { role: "user", content: `ANALISE ESTE ARQUIVO DE MÍDIA PARA DETECÇÃO DE DEEPFAKE:\n\nTipo: ${mediaType}\nNome: ${filename || "mídia_sem_nome"}\nTamanho: ${sizeKB} KB\n\nBaseie a análise no tipo de mídia, tamanho e padrões conhecidos de deepfakes.` },
-    ],
-    response_format: { type: "json_object" },
-    max_completion_tokens: 1500,
+  const model = genAI!.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const response = await model.generateContent({
+    contents: [{ role: "user", parts: [{ text: `ANALISE ESTE ARQUIVO DE MÍDIA PARA DETECÇÃO DE DEEPFAKE:\n\nTipo: ${mediaType}\nNome: ${filename || "mídia_sem_nome"}\nTamanho: ${sizeKB} KB\n\nBaseie a análise no tipo de mídia, tamanho e padrões conhecidos de deepfakes.` }] }],
+    systemInstruction: systemPrompt,
+    generationConfig: { responseMimeType: "application/json" }
   });
 
-  const raw = response.choices[0]?.message?.content ?? "{}";
+  const raw = response.response.text() ?? "{}";
   const p = JSON.parse(raw) as Record<string, unknown>;
   const elapsed = Date.now() - start;
 
